@@ -27,3 +27,35 @@ input,#buy{width:100%;max-width:600px;display:block;margin:14px auto;padding:15p
 <input id="phone" placeholder="Enter number e.g. 0246531403">
 <button id="buy" onclick="buy()">Buy Now</button>
 <p id="msg" style="text-align:center"></p>
+<script>
+const data={
+MTN:{c:'#ffcc00',l:[[1,3.99],[2,8],[3,12],[4,16],[5,20],[6,23.7],[8,31.6],[10,40],[15,59.25],[20,79],[25,96],[30,118],[40,158],[50,197]]},
+Telecel:{c:'#ffb3b8',l:[[1,4],[2,8],[3,12],[4,16],[5,19.5],[6,23],[8,31],[10,38.5],[15,57.75],[20,77],[25,96.25],[30,115.5],[35,134.75],[40,154],[45,173.25],[50,192.5],[100,385]]},
+AirtelTigo:{c:'#cfe0ff',l:[[1,3.85],[2,7.9],[3,11.6],[4,15.35],[5,19.1],[6,23.05],[8,30.7],[10,38.5],[12,45.8],[15,57.25],[25,95],[30,115],[40,151],[50,190]]}
+};
+let net='MTN',sel=null;
+function show(n){
+net=n;sel=null;
+let box=document.getElementById('bundles');
+box.innerHTML='';
+data[n].l.forEach(function(b){
+let d=document.createElement('div');
+d.className='card';
+d.style.background=data[n].c;
+d.innerHTML='<b>'+b[0]+'GB</b><br>'+n+'<br><b>GH₵'+b[1].toFixed(2)+'</b>';
+d.onclick=function(){
+sel=b;
+document.getElementById('msg').innerText='Selected: '+n+' '+b[0]+'GB GH₵'+b[1].toFixed(2);
+};
+box.appendChild(d);
+});
+}
+function buy(){
+let p=document.getElementById('phone').value;
+if(!sel||!p){alert('Select bundle and enter number');return;}
+document.getElementById('msg').innerText='Next: Paystack for '+net+' '+sel[0]+'GB to '+p;
+}
+show('MTN');
+</script>
+</body>
+</html>
